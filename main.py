@@ -19,6 +19,7 @@ def main() -> int:
 
     target = OUTPUT_DIR / OUTPUT_NAME
     target.parent.mkdir(parents=True, exist_ok=True)
+    # Output contract: exactly one UTF-8 line (160 chars max) plus a newline.
     target.write_text(message + "\n", encoding="utf-8")
     return 0 if target.is_file() else 1
 
