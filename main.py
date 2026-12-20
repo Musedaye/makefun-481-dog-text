@@ -1,7 +1,27 @@
-import os
+"""Write the dog's one-line text message to /output/entry.txt."""
 
-LINE = "i have watched your dating life from this couch since March. the one who stepped on my tail is banned. the cheese one stays. i decide."
+import sys
+from pathlib import Path
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
+OUTPUT_DIR = Path("/output")
+OUTPUT_NAME = "entry.txt"
+
+
+def compose_message() -> str:
+    opening = "i have watched your dating life from this couch since March. "
+    verdict = "the one who stepped on my tail is banned. "
+    ruling = "the cheese one stays. i decide."
+    return opening + verdict + ruling
+
+
+def main() -> int:
+    message = compose_message()
+
+    target = OUTPUT_DIR / OUTPUT_NAME
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(message + "\n", encoding="utf-8")
+    return 0 if target.is_file() else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
